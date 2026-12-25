@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Play 2048 and rank your best score on the shared leaderboard.">
+  <title>2048</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="shell">Nikola Dimitrovski 232032</h1>
+  </header>
+
+  <main class="shell layout">
+      <section class="play-area" aria-label="Game">
+        <div class="game-toolbar">
+          <div class="scorebox">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="scorebox">
+            <span>Your best</span>
+            <strong id="best">0</strong>
+          </div>
+          <button class="primary new-game" id="new-game" type="button">New game</button>
+        </div>
+
+        <div class="board-frame" id="board-frame">
+          <div class="board" id="board" role="grid" aria-label="2048 board" tabindex="0"></div>
+          <div class="game-result" id="game-result" hidden>
+            <strong id="result-title"></strong>
+            <p id="result-description"></p>
+            <button class="primary" id="result-action" type="button"></button>
+          </div>
+        </div>
+        <div class="game-options">
+          <button class="profile-button" id="open-profile" type="button" hidden>Change username</button>
+          <div class="arrow-pad" role="group" aria-label="Game controls">
+            <button type="button" data-direction="left" aria-label="Move left">←</button>
+            <button type="button" data-direction="up" aria-label="Move up">↑</button>
+            <button type="button" data-direction="down" aria-label="Move down">↓</button>
+            <button type="button" data-direction="right" aria-label="Move right">→</button>
+          </div>
+        </div>
+        <p class="sr-only" id="game-status" role="status"></p>
+      </section>
+
+      <section class="leaderboard" aria-labelledby="leaderboard-title">
+          <h2 id="leaderboard-title">Leaderboard</h2>
+          <table>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score</th></tr></thead>
+            <tbody id="leaderboard-rows"></tbody>
+          </table>
+          <p class="empty-state" id="leaderboard-empty">Loading scores…</p>
+          <p class="sync-status" id="sync-status" role="status" hidden></p>
+      </section>
+  </main>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form" novalidate>
+      <h2 id="profile-title">Choose a username</h2>
+      <p>Choose the name that will appear next to your score on the leaderboard.</p>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" maxlength="24" placeholder="Enter your username" autocomplete="nickname" aria-describedby="username-error" required autofocus>
+      <p class="form-error" id="username-error" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="cancel-profile" type="button" hidden>Cancel</button>
+        <button class="primary" id="save-profile" type="submit">Start playing</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
