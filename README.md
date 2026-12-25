@@ -1,4 +1,4 @@
-# 2048 · Nikola Dimitrovski (232032)
+# 2048 Nikola Dimitrovski (232032)
 
 A browser-based tile-merging game built with JavaScript and Express. Enter a username on your first visit, then play with the arrow keys, WASD, on-screen buttons, or swipes. The browser remembers your username and personal best. The server keeps each username’s highest submitted score and shows the top ten.
 
